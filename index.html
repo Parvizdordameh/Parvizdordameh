@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>آموزش اعداد فارسی</title>
+<meta name="theme-color" content="#1B2A32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#1B2A32;
+    --slate-2:#233742;
+    --chalk:#F2C94C;
+    --coral:#FF6F59;
+    --mint:#6FCF97;
+    --paper:#FBF7EE;
+    --line: rgba(242,201,76,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--slate);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(242,201,76,0.06), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,111,89,0.06), transparent 40%);
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    color: var(--paper);
+    min-height: 100vh;
+    padding: 28px 16px 40px;
+  }
+  .wrap{ max-width: 920px; margin: 0 auto; }
+
+  header{ text-align:center; margin-bottom: 24px; }
+  header h1{
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 900;
+    margin: 0 0 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 span{ color: var(--chalk); }
+  header p{
+    margin:0; color: rgba(251,247,238,0.65); font-size: 15px;
+  }
+
+  .chalkline{
+    border: none;
+    border-top: 2px dashed var(--line);
+    margin: 34px 0 22px;
+  }
+
+  .section-title{
+    display:flex; align-items:center; gap:12px;
+    font-size: 20px; font-weight:700; margin-bottom: 16px;
+  }
+  .section-title .dot{
+    width:10px; height:10px; border-radius:50%;
+    background: var(--coral);
+    flex-shrink:0;
+  }
+  .section-title.mint .dot{ background: var(--mint); }
+
+  .controls{
+    display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;
+  }
+  button.tool{
+    font-family:inherit;
+    background: var(--slate-2);
+    color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor:pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  button.tool:hover{ background:#2c4351; transform: translateY(-1px); }
+  button.tool:active{ transform: translateY(0); }
+  button.tool.primary{
+    background: var(--coral); color: #1B2A32; font-weight:700; border-color: transparent;
+  }
+  button.tool.primary:hover{ background:#ff8271; }
+  .mint-btn.primary{ background: var(--mint); }
+  .mint-btn.primary:hover{ background:#84dba8; }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .card{
+    background: var(--slate-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 6px 10px;
+    text-align:center;
+    cursor: pointer;
+    user-select:none;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    position: relative;
+  }
+  .card:hover{ transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.25); }
+  .card.playing{
+    background: var(--chalk);
+    color: #1B2A32;
+  }
+  .card .digit{
+    font-size: 26px; font-weight:900; display:block; line-height:1.1;
+  }
+  .card .word{
+    font-size: 12.5px; color: rgba(251,247,238,0.7); display:block; margin-top:4px;
+  }
+  .card.playing .word{ color: rgba(27,42,50,0.75); }
+
+  .no-voice-note{
+    font-size: 13px; color: rgba(255,111,89,0.85);
+    background: rgba(255,111,89,0.08);
+    border: 1px solid rgba(255,111,89,0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    display:none;
+  }
+
+  #installBtn{
+    display:none;
+    margin: 0 auto 22px;
+    background: var(--chalk);
+    color: #1B2A32;
+    font-weight:700;
+    border:none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family:inherit;
+    font-size:14.5px;
+    cursor:pointer;
+  }
+
+  footer{
+    text-align:center; margin-top: 34px;
+    font-size: 13px; color: rgba(251,247,238,0.55);
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  footer .maker{
+    font-weight: 700; color: var(--chalk); margin-top: 4px; display:block;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>آموزش <span>اعداد</span> فارسی</h1>
+    <p>روی هر عدد ضربه بزن تا صدایش را بشنوی</p>
+  </header>
+
+  <button id="installBtn">📲 نصب برنامه روی گوشی</button>
+
+  <div id="noVoice" class="no-voice-note">
+    مرورگر شما صدای فارسی ندارد؛ به‌جای شنیدن صدا، عدد روی صفحه بزرگ نمایش داده می‌شود.
+  </div>
+
+  <hr class="chalkline">
+
+  <div class="section-title">
+    <span class="dot"></span>
+    اعداد ۱ تا ۲۰
+  </div>
+  <div class="controls">
+    <button class="tool primary" onclick="playAll('grid1')">پخش همه ۱ تا ۲۰</button>
+    <button class="tool" onclick="stopAll()">توقف</button>
+  </div>
+  <div class="grid" id="grid1"></div>
+
+  <hr class="chalkline">
+
+  <div class="section-title mint">
+    <span class="dot"></span>
+    شمارش ده‌تایی تا ۱۰۰
+  </div>
+  <div class="controls">
+    <button class="tool mint-btn primary" onclick="playAll('grid2')">پخش همه ۱۰ تا ۱۰۰</button>
+    <button class="tool" onclick="stopAll()">توقف</button>
+  </div>
+  <div class="grid" id="grid2"></div>
+
+  <footer>
+    این برنامه برای یادگیری زبان فارسی طراحی شده است
+    <span class="maker">سازنده: هنرستان کاردانش آل‌رسول - راسک</span>
+  </footer>
+</div>
+
+<script>
+const words1to20 = ["یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه","ده",
+"یازده","دوازده","سیزده","چهارده","پانزده","شانزده","هفده","هجده","نوزده","بیست"];
+
+const tens = {10:"ده",20:"بیست",30:"سی",40:"چهل",50:"پنجاه",60:"شصت",70:"هفتاد",80:"هشتاد",90:"نود",100:"صد"};
+
+function toPersianDigits(n){
+  const map = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  return String(n).split("").map(d => map[+d]).join("");
+}
+
+function buildGrid(containerId, numbers, wordFor){
+  const el = document.getElementById(containerId);
+  numbers.forEach(n => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.num = n;
+    card.innerHTML = `<span class="digit">${toPersianDigits(n)}</span><span class="word">${wordFor(n)}</span>`;
+    card.onclick = () => speakNumber(n, wordFor(n), card);
+    el.appendChild(card);
+  });
+}
+
+buildGrid("grid1", Array.from({length:20}, (_,i)=>i+1), n => words1to20[n-1]);
+buildGrid("grid2", Array.from({length:10}, (_,i)=>(i+1)*10), n => tens[n]);
+
+let voiceFA = null;
+let hasVoice = false;
+
+function pickVoice(){
+  const voices = speechSynthesis.getVoices();
+  voiceFA = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fa")) || null;
+  hasVoice = !!voiceFA;
+  document.getElementById("noVoice").style.display = (!('speechSynthesis' in window) || !hasVoice) ? "block" : "none";
+}
+if ('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+} else {
+  document.getElementById("noVoice").style.display = "block";
+}
+
+function clearPlaying(){
+  document.querySelectorAll(".card.playing").forEach(c => c.classList.remove("playing"));
+}
+
+function speakNumber(n, word, cardEl){
+  clearPlaying();
+  if (cardEl) cardEl.classList.add("playing");
+
+  if ('speechSynthesis' in window && hasVoice){
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(word);
+    utter.lang = "fa-IR";
+    utter.voice = voiceFA;
+    utter.rate = 0.85;
+    utter.onend = () => { if(cardEl) cardEl.classList.remove("playing"); };
+    speechSynthesis.speak(utter);
+  } else {
+    setTimeout(() => { if(cardEl) cardEl.classList.remove("playing"); }, 700);
+  }
+}
+
+let playAllTimer = null;
+let playAllStopped = false;
+
+function stopAll(){
+  playAllStopped = true;
+  if (playAllTimer) clearTimeout(playAllTimer);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  clearPlaying();
+}
+
+function playAll(containerId){
+  stopAll();
+  playAllStopped = false;
+  const cards = Array.from(document.querySelectorAll(`#${containerId} .card`));
+  let i = 0;
+  function step(){
+    if (playAllStopped || i >= cards.length) return;
+    const card = cards[i];
+    const n = +card.dataset.num;
+    const word = card.querySelector(".word").textContent;
+    speakNumber(n, word, card);
+    i++;
+    playAllTimer = setTimeout(step, hasVoice ? 1100 : 750);
+  }
+  step();
+}
+
+// PWA install prompt
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'block';
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.style.display = 'none';
+});
+
+// Register service worker for offline use
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
